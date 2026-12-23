@@ -1,0 +1,4 @@
+interface:
+  display_name: "Old School Strict Design"
+  short_description: "Frontends stricts en HTML/CSS natifs"
+  default_prompt: "Utilise $old-school-strict-design pour concevoir ou auditer cette interface HTML/CSS."

@@ -1,0 +1,93 @@
+---
+name: old-school-strict-design
+description: Concevoir, refondre ou auditer un frontend strict en HTML/CSS natifs, avec composition principalement en inline-block, conteneur de contenu fixe, espacements rigoureux, variables centralisées et amélioration progressive. Utiliser pour les vitrines, pages éditoriales et interfaces simples quand une approche CSS old-school maîtrisée est demandée ; ne pas l’imposer à un système existant fondé sur Grid ou Flexbox sans demande explicite.
+---
+
+# Old School Strict Design
+
+Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CSS natives. La discipline du système, la lisibilité et la cohérence des espacements priment sur les effets ou les conventions de frameworks.
+
+## Priorités
+
+- Les instructions explicites de la personne, le kit visuel et les conventions du projet priment sur ce skill et sur tout autre conseil de design générique.
+- Examiner les assets, tokens et composants existants avant de créer une direction ou une primitive concurrente.
+- Ne pas ajouter de dépendance, framework, bibliothèque ou étape de build sans accord explicite.
+- Garder le HTML sémantique et le contenu essentiel accessible sans JavaScript. Réserver JavaScript à l’amélioration progressive.
+- Ne jamais inventer de contenu, de chiffre, de preuve ou d’asset absent du projet.
+
+## Architecture de page
+
+- Séparer systématiquement le bloc pleine largeur de son contenu limité : le parent porte le fond, les ombres et les séparations ; un `.container` intérieur porte seulement le contenu.
+- Centraliser la largeur maximale dans une variable. À défaut de valeur définie par le projet, utiliser `1200px` comme point de départ pour le conteneur principal.
+- Garder les marges latérales du conteneur symétriques et les réduire aux breakpoints, sans limiter la largeur du parent de section.
+- Composer principalement avec `display: inline-block`, des largeurs en pourcentage et `vertical-align`. Ne pas utiliser Grid ni Flexbox.
+- Pour neutraliser les blancs entre `inline-block`, `font-size: 0` est permis sur le parent à condition de rétablir explicitement la taille de police sur les enfants.
+- Garder une marge de sécurité dans les rangées inline : éviter que les largeurs et les espaces résiduels dépassent `100%`.
+- Sur écran étroit, empiler les blocs plutôt que comprimer le texte ou les contrôles.
+
+## Alignement et rythme
+
+- Aligner le contenu sur les deux axes du conteneur : une liste, une grille ou un tableau n’a pas de padding extérieur. Supprimer le padding gauche du premier élément et le padding droit du dernier, y compris quand les breakpoints redistribuent les colonnes.
+- Réserver les séparations internes aux éléments eux-mêmes ; ne pas les reporter sur les bords du conteneur.
+- Donner à un titre et à son texte la même largeur maximale et le même alignement. Pour un texte court, limiter l’ensemble à une moitié du conteneur au lieu de l’étirer sur toute la largeur.
+- Mettre en valeur une idée clé par la structure et la composition avant d’ajouter des ornements.
+
+## Unités et espacements
+
+- Donner la priorité à `em`, `rem`, `vh`, `vw` et `%`.
+- Utiliser `rem` pour l’échelle structurelle des marges et paddings. C’est obligatoire dans un conteneur ayant `font-size: 0`, où une valeur en `em` tomberait à zéro.
+- Réserver les pixels aux seuils des media queries, à la largeur maximale du conteneur principal et, si nécessaire, aux grandes marges de page.
+- Définir une échelle courte d’espacement sous forme de variables et s’y tenir. Des éléments de même niveau reçoivent les mêmes marges et paddings.
+- Prévoir davantage d’espace entre deux groupes qu’à l’intérieur d’un groupe. Un titre reste visuellement lié à son texte, puis l’ensemble est clairement séparé du média ou du bloc suivant.
+- Contrôler les valeurs calculées, pas seulement les variables déclarées.
+
+## Couleurs et contraste
+
+- Centraliser toutes les couleurs dans des variables, dans une couche de tokens dédiée.
+- Conserver les couleurs littérales dans la couche de tokens. Les SVG de marque peuvent reprendre les valeurs du kit lorsqu’ils ne peuvent pas hériter des variables de la page.
+- Accentuer quelques mots seulement avec la couleur d’accent, jamais des phrases entières. Un signe d’accent unique et cohérent, par exemple un point final coloré, suffit pour les titres principaux.
+- Vérifier le contraste du texte secondaire sur chaque fond où il apparaît, pas seulement sur le fond dominant du site.
+
+## CSS maintenable
+
+- Centraliser toutes les couleurs, espacements, rayons et dimensions structurantes dans des variables.
+- Réutiliser des classes de mutualisation quand une règle représente un vrai motif partagé. Éviter les duplications sans créer une couche d’utilitaires illisible.
+- Réduire les sélecteurs et déclarations répétés au minimum compatible avec une lecture directe du CSS.
+- Préférer des propriétés explicites et des classes sémantiques aux styles inline.
+
+## Composants et contrôles
+
+- Appliquer un langage unique aux boutons et aux contrôles repliables (`details`/`summary`) : fond transparent, bordure pleine carrée de la couleur du texte (`currentColor`), rayon nul, texte de la couleur d’accent pour l’action principale. Le survol fait évoluer la couleur du texte, pas le fond.
+- Garder la même épaisseur de bordure relative, par exemple `0.125em`, pour tous les contrôles de ce type.
+- Réinitialiser le rayon à `0` dans l’état `:focus-visible` de ces contrôles pour que l’anneau de focus suive leur forme carrée.
+- Garantir une cible tactile suffisante (`min-height` en `em`) sur les boutons, même sans fond ni remplissage.
+- Ne pas cumuler deux bordures de séparation sur une même frontière entre blocs adjacents (en-tête, haut de section, bas du bloc précédent) : une seule séparation, portée par un seul côté. Supprimer aussi les bordures décoratives qui ne séparent rien.
+
+## Hiérarchie et rédaction d’interface
+
+- Ne pas ajouter de surtitre, eyebrow, kicker, badge ou sous-titre décoratif avant un titre. Un libellé séparé n’existe que s’il apporte une information réelle absente du titre.
+- Faire porter la hiérarchie par le titre, sa taille, son poids, son espace et la composition.
+- Quand une marque possède un symbole autonome validé, préférer ce symbole au logo complet dans une navigation compacte.
+- Éviter les formulations décoratives, les promesses invérifiables et les composants ajoutés uniquement pour remplir l’espace.
+
+## Décor et mouvement
+
+- Dériver les motifs du kit graphique, du logo ou de références validées. Ne pas remplacer une identité précise par un cliché visuel de catégorie.
+- Limiter les décors aux marges latérales ou à un léger débordement derrière le contenu. Ils restent sous le contenu, ignorent les événements pointeur et ne réduisent jamais la lisibilité.
+- Garder les décors hors de la navigation : ne pas les laisser déborder sur l’en-tête ou le menu ni primer sur lui. Les placer dans le conteneur ou dans les marges.
+- Préférer quelques éléments assez grands et intentionnels à un motif répété partout dans la page.
+- Respecter la géométrie de la marque : une identité faite de segments droits ne reçoit pas de courbes, rosaces ou ornements arrondis inventés.
+- Utiliser SVG pour les points, lignes, signes et schémas simples. Utiliser un raster seulement lorsqu’une vraie matière photographique ou picturale est nécessaire.
+- Construire les fonds expressifs avec des dégradés CSS maîtrisés, linéaires ou radiaux superposés, plutôt qu’avec des taches floues difficiles à raffiner. Vérifier le contraste réel du texte sur chaque zone.
+- Les animations restent lentes, rares et secondaires : légère translation au scroll, faible oscillation de rotation ou scintillement discret. Ne jamais rendre le mouvement nécessaire à la compréhension.
+- Piloter les décors animés ou en parallaxe par des variables CSS pour pouvoir les neutraliser complètement avec `prefers-reduced-motion` (translation, rotation, `will-change`) et garantir un état statique propre.
+
+## Vérification
+
+- Inspecter le rendu réel sur bureau, tablette et mobile. Pour un site statique, ouvrir directement le fichier HTML sans lancer de serveur.
+- Vérifier le rendu sans JavaScript, les ancres, les assets, la navigation clavier, le focus visible et les contrastes.
+- Rechercher avant livraison toute utilisation de Grid, Flexbox, couleurs CSS non centralisées, pixels hors des exceptions autorisées, `border-radius` non nul sur un contrôle carré prévu sans rayon et padding extérieur sur une liste, une grille ou un tableau.
+- Contrôler spécialement les parents `font-size: 0`, les totaux de largeurs inline, les débordements horizontaux et les espacements entre titres, textes et médias.
+- Vérifier qu’aucune frontière entre deux blocs adjacents ne porte deux bordures de séparation et que le texte secondaire reste lisible sur chaque fond.
+- Si un décor gêne la lecture, réduire d’abord sa quantité ou le repousser dans les marges avant de diminuer simplement son opacité.
+- Après un changement de direction visuelle, refaire une passe sur les coins, bordures, alignements et contrastes avant de livrer.
