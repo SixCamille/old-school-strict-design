@@ -15,6 +15,12 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Garder le HTML sémantique et le contenu essentiel accessible sans JavaScript. Réserver JavaScript à l’amélioration progressive.
 - Ne jamais inventer de contenu, de chiffre, de preuve ou d’asset absent du projet.
 
+## Version du skill
+
+- Le skill est versionné dans le dépôt git `https://github.com/SixCamille/old-school-strict-design` (branche `main`).
+- Avant de l’appliquer, vérifier que la copie locale est à jour : si le dossier du skill est un clone git, lancer `git fetch` puis comparer `HEAD` avec `origin/main`.
+- Si la copie est en retard, récupérer la dernière version avant de l’appliquer. Si elle n’est pas un clone git ou si la vérification est impossible, le signaler sans bloquer le travail.
+
 ## Architecture de page
 
 - Séparer systématiquement le bloc pleine largeur de son contenu limité : le parent porte le fond, les ombres et les séparations ; un `.container` intérieur porte seulement le contenu.
