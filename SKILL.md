@@ -18,8 +18,10 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 ## Version du skill
 
 - Le skill est versionné dans le dépôt git `https://github.com/SixCamille/old-school-strict-design` (branche `main`).
+- Installer le skill sous forme de clone git quand c’est possible : `git clone https://github.com/SixCamille/old-school-strict-design.git` dans le dossier personnel des skills, ou sous-module git (`git submodule add`) dans un projet qui accepte les sous-modules. Éviter la copie simple de fichiers : elle empêche la vérification automatique de version.
 - Avant de l’appliquer, vérifier que la copie locale est à jour : si le dossier du skill est un clone git, lancer `git fetch` puis comparer `HEAD` avec `origin/main`.
 - Si la copie est en retard, récupérer la dernière version avant de l’appliquer. Si elle n’est pas un clone git ou si la vérification est impossible, le signaler sans bloquer le travail.
+- Quand une copie simple existe déjà dans un projet, proposer de la convertir en clone git ou en sous-module si le projet le permet.
 
 ## Architecture de page
 
