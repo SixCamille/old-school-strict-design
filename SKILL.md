@@ -32,6 +32,8 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Pour neutraliser les blancs entre `inline-block`, `font-size: 0` est permis sur le parent à condition de rétablir explicitement la taille de police sur les enfants.
 - Garder une marge de sécurité dans les rangées inline : éviter que les largeurs et les espaces résiduels dépassent `100%`.
 - Sur écran étroit, empiler les blocs plutôt que comprimer le texte ou les contrôles.
+- Pour une page autonome (connexion, inscription, erreur) qui doit tenir sans scroll sur bureau, centrer verticalement le contenu sans Flexbox ni Grid : `main` en `display: table` avec `height: 100vh` (traité comme hauteur minimale, le tableau s’allonge si le contenu dépasse), une cellule en `display: table-cell; vertical-align: middle`, et un conteneur intérieur pour la largeur maximale et les marges latérales.
+- Donner au contenu la même marge en haut et en bas de la fenêtre, et prévoir une échelle d’espacement locale plus compacte plutôt que de modifier les tokens partagés avec le reste de l’application.
 
 ## Alignement et rythme
 
@@ -39,6 +41,9 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Réserver les séparations internes aux éléments eux-mêmes ; ne pas les reporter sur les bords du conteneur.
 - Donner à un titre et à son texte la même largeur maximale et le même alignement. Pour un texte court, limiter l’ensemble à une moitié du conteneur au lieu de l’étirer sur toute la largeur.
 - Mettre en valeur une idée clé par la structure et la composition avant d’ajouter des ornements.
+- Dans une rangée de colonnes `inline-block`, centrer verticalement un bloc sur l’autre avec `vertical-align: middle` sur les deux blocs, pas avec un padding compensatoire.
+- Ne pas laisser de padding décoratif en haut d’une colonne : le premier élément (logo, titre) démarre au bord haut du bloc.
+- Prévoir un espace net sous un logo placé au-dessus d’un titre (par exemple 3 rem) et vérifier la valeur calculée.
 
 ## Unités et espacements
 
@@ -55,6 +60,9 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Conserver les couleurs littérales dans la couche de tokens. Les SVG de marque peuvent reprendre les valeurs du kit lorsqu’ils ne peuvent pas hériter des variables de la page.
 - Accentuer quelques mots seulement avec la couleur d’accent, jamais des phrases entières. Un signe d’accent unique et cohérent, par exemple un point final coloré, suffit pour les titres principaux.
 - Vérifier le contraste du texte secondaire sur chaque fond où il apparaît, pas seulement sur le fond dominant du site.
+- Fonds sombres : limiter le noir pur à un coin (par exemple haut gauche) sur une petite partie de la diagonale, puis passer progressivement au bleu nuit dans la zone de contenu. Superposer dégradés linéaires et radiaux dans une variable de fond unique. Vérifier que le centre du contenu reste bleu foncé et que le noir n’occupe pas la page.
+- Carte ou panneau de formulaire : choisir une surface intermédiaire entre la surface de base et une version trop claire, avec une bordure plus claire que la surface et des coins carrés dans un langage carré. Contrôler le contraste avec le fond réel.
+- Relever le contraste du texte secondaire (libellés, textes courants) et utiliser une couleur de bordure de champ assez claire pour rester visible sur la carte et sur le fond.
 
 ## Typographie
 
@@ -64,6 +72,9 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Adapter les graisses à chaque police : une serif d’affichage se tient souvent autour de `600` à `640` là où une sans d’interface utilise `680` à `720`. Laisser `font-optical-sizing: auto` actif pour les polices variables à axe optique.
 - Porter la hiérarchie par le titre et un signe d’accent unique et discret, par exemple un point final coloré ; garder `text-wrap: balance` sur les titres.
 - Vérifier les caractères accentués et les mots longs français dans la police d’affichage, sur bureau et sur écran étroit.
+- Ne pas utiliser d’interlettrage négatif sur les titres.
+- Pour un titre sur deux lignes à hiérarchie inversée, mettre la ligne d’introduction plus petite (par exemple 2 rem maximum) et la ligne principale plus grande (par exemple 2,85 rem maximum), avec un saut de ligne explicite. Mesurer la largeur réelle des deux lignes avec la police chargée pour qu’elles tiennent dans la colonne à toutes les largeurs, et réduire les tailles sous les petits écrans.
+- Ne pas employer de tirets cadratins ni demi-cadratins (U+2014, U+2013) dans les textes, la documentation, les commentaires ou les messages de commit. Utiliser deux-points, virgule, point-virgule, parenthèses ou deux phrases.
 
 ## CSS maintenable
 
@@ -80,14 +91,22 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Garder la même épaisseur de bordure relative, par exemple `0.125em`, pour tous les contrôles de ce type.
 - Réinitialiser le rayon à `0` dans l’état `:focus-visible` de ces contrôles pour que l’anneau de focus suive leur forme carrée.
 
+### Interrupteur d’onglets segmenté
+
+- Pour un choix binaire (Inscription et Connexion), utiliser un seul cadre carré avec un fond encre et un filet vertical entre les deux parts. Éviter les cadres imbriqués ou les doubles bordures.
+- Le segment actif est rempli avec la couleur d’accent et utilise un texte en couleur encre, si le contraste est suffisant ; le segment inactif reste transparent avec le texte secondaire. Le survol fait évoluer le texte, le segment actif peut s’éclaircir.
+- Prévoir le motif ARIA complet des onglets : `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, `tabindex` mobile, panneaux `role="tabpanel"`, et navigation clavier avec flèches gauche et droite, Début et Fin.
+- Pour un champ de formulaire, prévoir une bordure visible, un rayon nul, un fond encre et une taille de texte d’au moins 0,95 rem ; donner aux messages d’erreur une couleur d’alerte lisible sur la carte.
+
 ### Boutons-liens éditoriaux
 
-- Sur une vitrine éditoriale, une action principale peut quitter le cadre carré pour un lien-texte sans bordure ni fond : police d’affichage, graisse semi-forte (environ 600), texte de la couleur d’accent, précédé d’une étoile `*` de la même couleur, centrée verticalement sur la ligne de texte.
+- Sur une vitrine éditoriale, une action principale peut quitter le cadre carré vert pour une action étoilée : police d’affichage, graisse semi-forte (environ 600), texte de la couleur d’accent, précédé d’une étoile `*` de la même couleur, centrée verticalement sur la ligne de texte. Elle peut rester sans fond ou poser sur un fond sombre carré.
+- Fond sombre de l’action étoilée : surface sombre de l’interface (par exemple `--sb-surface`), léger dégradé vertical d’une surface plus haute vers cette surface, bordure fine d’une couleur de séparation (`--line`), rayon nul, et halo radial froid très discret centré derrière l’étoile qui s’éteint vers l’extérieur. Garder ce fond inchangé au survol : ce sont le texte et l’étoile qui changent de couleur. Ajouter un padding horizontal pour que le texte respire dans le fond et un padding vertical pour la cible tactile.
 - Utiliser de préférence le glyphe `*` de la police d’affichage, agrandi dans un pseudo-élément. Le glyphe étant placé haut dans la casse, compenser avec `vertical-align` et régler `transform-origin` sur le centre visuel du glyphe (mesuré ou vérifié au rendu) pour qu’il pivote sur place ; à défaut, une boîte carrée régulière masquée donne le même résultat.
 - Distinguer l’action secondaire par un signe `+` dans une autre couleur d’accent, dans la police d’interface et à une taille légèrement inférieure, éventuellement agrandi (environ `1.25em`) pour tenir à côté de l’étoile : le couple `*` / `+` rend les deux niveaux lisibles sans cadre.
 - Au survol et au focus, faire passer le texte et l’étoile ensemble sur une couleur d’accent chaude, nettement contrastée avec l’état de repos, et faire pivoter l’étoile d’un quart de tour sur son centre avec une transition lente (de l’ordre de 0,8 à 1 s). Ne pas changer le fond. Le mouvement reste soumis à `prefers-reduced-motion`.
 - Ne pas ajouter de soulignement sous l’action principale : à côté d’un lien secondaire qui possède déjà le sien, les deux traits se confondent. Préférer un changement de couleur et la rotation de l’étoile.
-- Garantir une cible tactile suffisante (`min-height` en `em`, padding vertical) même sans fond ni bordure, et un anneau de focus carré visible.
+- Garantir une cible tactile suffisante (padding vertical ou `min-height` en `em`) même sans bordure, et un anneau de focus carré visible.
 - Ne pas mélanger les deux langages sur des actions de même niveau : un bouton d’action principal ne garde pas de cadre carré si ses voisins utilisent le bouton-lien étoilé.
 - Ne pas cumuler deux bordures de séparation sur une même frontière entre blocs adjacents (en-tête, haut de section, bas du bloc précédent) : une seule séparation, portée par un seul côté. Supprimer aussi les bordures décoratives qui ne séparent rien.
 
@@ -109,6 +128,8 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Construire les fonds expressifs avec des dégradés CSS maîtrisés, linéaires ou radiaux superposés, plutôt qu’avec des taches floues difficiles à raffiner. Vérifier le contraste réel du texte sur chaque zone.
 - Les animations restent lentes, rares et secondaires : légère translation au scroll, faible oscillation de rotation ou scintillement discret. Ne jamais rendre le mouvement nécessaire à la compréhension.
 - Piloter les décors animés ou en parallaxe par des variables CSS pour pouvoir les neutraliser complètement avec `prefers-reduced-motion` (translation, rotation, `will-change`) et garantir un état statique propre.
+- Un décor fixe en bas à droite, placé derrière le contenu et masqué sous un seuil mobile, ne doit pas créer de scroll : utiliser `position: fixed` et un débordement autorisé sur le bord, plutôt qu’un positionnement absolu qui allonge le document.
+- Sur une page autonome, un décor de constellation dans la marge droite peut se superposer légèrement derrière une carte opaque : garder le décor sous le contenu et vérifier qu’il ne gêne pas la lecture.
 
 ## Vérification
 
@@ -120,3 +141,6 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Vérifier qu’aucune frontière entre deux blocs adjacents ne porte deux bordures de séparation et que le texte secondaire reste lisible sur chaque fond.
 - Si un décor gêne la lecture, réduire d’abord sa quantité ou le repousser dans les marges avant de diminuer simplement son opacité.
 - Après un changement de direction visuelle, refaire une passe sur les coins, bordures, alignements et contrastes avant de livrer.
+- Pour une page de connexion ou une page autonome, mesurer dans le navigateur : nombre de lignes du titre (hauteur du bloc divisée par `line-height`), largeur de chaque ligne par rapport à la largeur utile de la colonne, écart de centrage vertical entre les deux colonnes (bords haut et bas), marges haut et bas du contenu (doivent être égales), `scrollHeight` égal à la hauteur de la fenêtre et absence de débordement horizontal.
+- Contrôler les valeurs calculées (`border-radius`, `letter-spacing`, couleurs de fond et de bordure, tailles de police) et pas seulement les valeurs écrites dans le CSS.
+- Tester au minimum un grand écran de bureau, un portable court (par exemple 1280×720), une largeur intermédiaire et un mobile étroit ; vérifier aussi le passage au clavier des onglets.
