@@ -72,7 +72,8 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Adapter les graisses à chaque police : une serif d’affichage se tient souvent autour de `600` à `640` là où une sans d’interface utilise `680` à `720`. Laisser `font-optical-sizing: auto` actif pour les polices variables à axe optique.
 - Porter la hiérarchie par le titre et un signe d’accent unique et discret, par exemple un point final coloré ; garder `text-wrap: balance` sur les titres.
 - Vérifier les caractères accentués et les mots longs français dans la police d’affichage, sur bureau et sur écran étroit.
-- Ne pas utiliser d’interlettrage négatif sur les titres.
+- Ne pas appliquer d’interlettrage négatif aux titres par principe : le réserver à un effet réellement utile. Si le resserrement n’apporte rien à la lisibilité ou à la composition, laisser `letter-spacing` à `normal`.
+- Ne pas resserrer systématiquement l’interligne des titres : choisir une valeur lisible pour la police d’affichage (par exemple `1.15` à `1.2`) et ne descendre plus bas que si la composition le justifie.
 - Pour un titre sur deux lignes à hiérarchie inversée, mettre la ligne d’introduction plus petite (par exemple 2 rem maximum) et la ligne principale plus grande (par exemple 2,85 rem maximum), avec un saut de ligne explicite. Mesurer la largeur réelle des deux lignes avec la police chargée pour qu’elles tiennent dans la colonne à toutes les largeurs, et réduire les tailles sous les petits écrans.
 - Ne pas employer de tirets cadratins ni demi-cadratins (U+2014, U+2013) dans les textes, la documentation, les commentaires ou les messages de commit. Utiliser deux-points, virgule, point-virgule, parenthèses ou deux phrases.
 
