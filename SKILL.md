@@ -1,6 +1,6 @@
 ---
 name: old-school-strict-design
-description: Concevoir, refondre ou auditer un frontend strict en HTML/CSS natifs, avec composition principalement en inline-block, conteneur de contenu fixe, espacements rigoureux, variables centralisées et amélioration progressive. Utiliser pour les vitrines, pages éditoriales et interfaces simples quand une approche CSS old-school maîtrisée est demandée ; ne pas l’imposer à un système existant fondé sur Grid ou Flexbox sans demande explicite.
+description: Concevoir, refondre ou auditer un frontend strict en HTML/CSS natifs, avec composition principalement en inline-block, conteneur de contenu fixe, espacements rigoureux, variables centralisées, typographie à deux polices et amélioration progressive. Utiliser pour les vitrines, pages éditoriales et interfaces simples quand une approche CSS old-school maîtrisée est demandée ; ne pas l’imposer à un système existant fondé sur Grid ou Flexbox sans demande explicite.
 ---
 
 # Old School Strict Design
@@ -56,6 +56,15 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Accentuer quelques mots seulement avec la couleur d’accent, jamais des phrases entières. Un signe d’accent unique et cohérent, par exemple un point final coloré, suffit pour les titres principaux.
 - Vérifier le contraste du texte secondaire sur chaque fond où il apparaît, pas seulement sur le fond dominant du site.
 
+## Typographie
+
+- Limiter le site à deux polices locales : une police d’interface pour les textes, la navigation, les liens secondaires et les libellés ; une police d’affichage plus singulière pour les titres, les chiffres clés et les actions principales. Ne pas dépendre d’un service de polices externe.
+- Déclarer les polices avec `@font-face` (`font-display: swap`, plage de graisses pour les polices variables) et livrer le fichier de licence OFL à côté des fichiers de police.
+- Centraliser les familles dans des variables (`--font-ui`, `--font-display`). Ne jamais appliquer la police d’affichage aux textes courants, aux liens de navigation ni aux petits libellés.
+- Adapter les graisses à chaque police : une serif d’affichage se tient souvent autour de `600` à `640` là où une sans d’interface utilise `680` à `720`. Laisser `font-optical-sizing: auto` actif pour les polices variables à axe optique.
+- Porter la hiérarchie par le titre et un signe d’accent unique et discret, par exemple un point final coloré ; garder `text-wrap: balance` sur les titres.
+- Vérifier les caractères accentués et les mots longs français dans la police d’affichage, sur bureau et sur écran étroit.
+
 ## CSS maintenable
 
 - Centraliser toutes les couleurs, espacements, rayons et dimensions structurantes dans des variables.
@@ -65,10 +74,19 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 
 ## Composants et contrôles
 
-- Appliquer un langage unique aux boutons et aux contrôles repliables (`details`/`summary`) : fond transparent, bordure pleine carrée de la couleur du texte (`currentColor`), rayon nul, texte de la couleur d’accent pour l’action principale. Le survol fait évoluer la couleur du texte, pas le fond.
+### Contrôles à cadre carré
+
+- Appliquer ce langage aux contrôles repliables (`details`/`summary`) et aux contrôles compacts de type formulaire : fond transparent, bordure pleine carrée de la couleur du texte (`currentColor`), rayon nul, texte de la couleur d’accent pour l’action principale. Le survol fait évoluer la couleur du texte, pas le fond.
 - Garder la même épaisseur de bordure relative, par exemple `0.125em`, pour tous les contrôles de ce type.
 - Réinitialiser le rayon à `0` dans l’état `:focus-visible` de ces contrôles pour que l’anneau de focus suive leur forme carrée.
-- Garantir une cible tactile suffisante (`min-height` en `em`) sur les boutons, même sans fond ni remplissage.
+
+### Boutons-liens éditoriaux
+
+- Sur une vitrine éditoriale, une action principale peut quitter le cadre carré pour un lien-texte sans bordure ni fond : police d’affichage, graisse semi-forte (environ 600), texte de la couleur d’accent, précédé d’une étoile `*` dans une couleur d’accent chaude ou secondaire.
+- Distinguer l’action secondaire par un signe `+` dans une autre couleur d’accent, dans la police d’interface et à une taille légèrement inférieure : le couple `*` / `+` rend les deux niveaux lisibles sans cadre.
+- Au survol et au focus, faire évoluer la couleur du texte, déployer un court soulignement en dégradé sous le texte sans changer le fond et, si l’identité s’y prête, faire pivoter légèrement l’étoile `*`. Le mouvement reste soumis à `prefers-reduced-motion`.
+- Garantir une cible tactile suffisante (`min-height` en `em`, padding vertical) même sans fond ni bordure, et un anneau de focus carré visible.
+- Ne pas mélanger les deux langages sur des actions de même niveau : un bouton d’action principal ne garde pas de cadre carré si ses voisins utilisent le bouton-lien étoilé.
 - Ne pas cumuler deux bordures de séparation sur une même frontière entre blocs adjacents (en-tête, haut de section, bas du bloc précédent) : une seule séparation, portée par un seul côté. Supprimer aussi les bordures décoratives qui ne séparent rien.
 
 ## Hiérarchie et rédaction d’interface
@@ -93,6 +111,7 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 ## Vérification
 
 - Inspecter le rendu réel sur bureau, tablette et mobile. Pour un site statique, ouvrir directement le fichier HTML sans lancer de serveur.
+- Vérifier que les boutons-liens sans cadre gardent une cible tactile, un focus visible carré et un contraste suffisant, et contrôler leur rendu au survol et au focus.
 - Vérifier le rendu sans JavaScript, les ancres, les assets, la navigation clavier, le focus visible et les contrastes.
 - Rechercher avant livraison toute utilisation de Grid, Flexbox, couleurs CSS non centralisées, pixels hors des exceptions autorisées, `border-radius` non nul sur un contrôle carré prévu sans rayon et padding extérieur sur une liste, une grille ou un tableau.
 - Contrôler spécialement les parents `font-size: 0`, les totaux de largeurs inline, les débordements horizontaux et les espacements entre titres, textes et médias.
