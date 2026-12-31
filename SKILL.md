@@ -82,9 +82,11 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 
 ### Boutons-liens éditoriaux
 
-- Sur une vitrine éditoriale, une action principale peut quitter le cadre carré pour un lien-texte sans bordure ni fond : police d’affichage, graisse semi-forte (environ 600), texte de la couleur d’accent, précédé d’une étoile `*` dans une couleur d’accent chaude ou secondaire.
+- Sur une vitrine éditoriale, une action principale peut quitter le cadre carré pour un lien-texte sans bordure ni fond : police d’affichage, graisse semi-forte (environ 600), texte de la couleur d’accent, précédé d’une étoile `*` de la même couleur, centrée verticalement sur la ligne de texte.
+- Dessiner l’étoile dans une boîte carrée régulière (par exemple un masque SVG à segments droits dans un pseudo-élément) pour qu’elle reste parfaitement centrée quand elle pivote ; un glyphe typographique décalé vers le haut donne une étoile qui orbite autour de la ligne de base.
 - Distinguer l’action secondaire par un signe `+` dans une autre couleur d’accent, dans la police d’interface et à une taille légèrement inférieure : le couple `*` / `+` rend les deux niveaux lisibles sans cadre.
-- Au survol et au focus, faire évoluer la couleur du texte, déployer un court soulignement en dégradé sous le texte sans changer le fond et, si l’identité s’y prête, faire pivoter légèrement l’étoile `*`. Le mouvement reste soumis à `prefers-reduced-motion`.
+- Au survol et au focus, faire évoluer la couleur du texte et, si l’identité s’y prête, réchauffer la couleur de l’étoile tout en la faisant pivoter d’un quart de tour. Ne pas changer le fond. Le mouvement reste soumis à `prefers-reduced-motion`.
+- Ne pas ajouter de soulignement sous l’action principale : à côté d’un lien secondaire qui possède déjà le sien, les deux traits se confondent. Préférer un changement de couleur et la rotation de l’étoile.
 - Garantir une cible tactile suffisante (`min-height` en `em`, padding vertical) même sans fond ni bordure, et un anneau de focus carré visible.
 - Ne pas mélanger les deux langages sur des actions de même niveau : un bouton d’action principal ne garde pas de cadre carré si ses voisins utilisent le bouton-lien étoilé.
 - Ne pas cumuler deux bordures de séparation sur une même frontière entre blocs adjacents (en-tête, haut de section, bas du bloc précédent) : une seule séparation, portée par un seul côté. Supprimer aussi les bordures décoratives qui ne séparent rien.
