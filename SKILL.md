@@ -44,6 +44,7 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Dans une rangée de colonnes `inline-block`, centrer verticalement un bloc sur l’autre avec `vertical-align: middle` sur les deux blocs, pas avec un padding compensatoire.
 - Ne pas laisser de padding décoratif en haut d’une colonne : le premier élément (logo, titre) démarre au bord haut du bloc.
 - Prévoir un espace net sous un logo placé au-dessus d’un titre (par exemple 3 rem) et vérifier la valeur calculée.
+- Centrer un symbole de tête (carré, losange, point, tiret, flèche) sur la hauteur optique du texte plutôt que sur la ligne de base : viser environ `0.36em` au-dessus de la ligne de base pour des capitales et `0.31em` pour des bas de casse, avec `vertical-align: calc(...)` en `em`. Un simple `vertical-align: middle` laisse les symboles trop bas sur des capitales ; vérifier sur un rendu agrandi 2x.
 
 ## Unités et espacements
 
@@ -63,10 +64,12 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Fonds sombres : limiter le noir pur à un coin (par exemple haut gauche) sur une petite partie de la diagonale, puis passer progressivement au bleu nuit dans la zone de contenu. Superposer dégradés linéaires et radiaux dans une variable de fond unique. Vérifier que le centre du contenu reste bleu foncé et que le noir n’occupe pas la page.
 - Carte ou panneau de formulaire : choisir une surface intermédiaire entre la surface de base et une version trop claire, avec une bordure plus claire que la surface et des coins carrés dans un langage carré. Contrôler le contraste avec le fond réel.
 - Relever le contraste du texte secondaire (libellés, textes courants) et utiliser une couleur de bordure de champ assez claire pour rester visible sur la carte et sur le fond.
+- Un accent chaud très saturé (orange) en contour et en texte sur fond sombre peut paraître tranchant : préférer une teinte plus douce comme le pêche, ou réserver l’orange saturé à un petit symbole.
+- Pour un dégradé de bouton, rester entre deux teintes froides voisines et assez contrastées (menthe vers bleu plus profond). Un dégradé qui change de famille (menthe vers ivoire) ou reste trop proche en valeur (ciel vers pervenche) se lit moins bien.
 
 ## Typographie
 
-- Limiter le site à deux polices locales : une police d’interface pour les textes, la navigation, les liens secondaires et les libellés ; une police d’affichage plus singulière pour les titres, les chiffres clés et les actions principales. Ne pas dépendre d’un service de polices externe.
+- Limiter le site à deux polices locales : une police d’interface pour les textes, la navigation, les liens secondaires et les libellés ; une police d’affichage plus singulière pour les titres et les chiffres clés. Les actions principales utilisent soit la police d’interface en capitales fortes et espacées, soit la police d’affichage pour un ton plus littéraire, selon la direction validée. Ne pas dépendre d’un service de polices externe.
 - Déclarer les polices avec `@font-face` (`font-display: swap`, plage de graisses pour les polices variables) et livrer le fichier de licence OFL à côté des fichiers de police.
 - Centraliser les familles dans des variables (`--font-ui`, `--font-display`). Ne jamais appliquer la police d’affichage aux textes courants, aux liens de navigation ni aux petits libellés.
 - Adapter les graisses à chaque police : une serif d’affichage se tient souvent autour de `600` à `640` là où une sans d’interface utilise `680` à `720`. Laisser `font-optical-sizing: auto` actif pour les polices variables à axe optique.
@@ -104,6 +107,9 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Sur une vitrine éditoriale, une action principale peut quitter le cadre plein pour un cadre carré fin, sans fond, dont le contour et le texte partagent le même dégradé : capitales de la police d’interface, graisse forte (environ 800), interlettrage large (environ `0.14em`), rayon nul, suivies d’une flèche chevron. Une variante étoilée `*` en police d’affichage, sur fond sombre ou sans fond, reste valable pour un ton plus littéraire.
 - Peindre le contour et le texte avec le même dégradé : `border-image` pour le contour fin, et `background-image` avec `background-clip: text` et couleur transparente pour le texte. Rendre le dégradé un peu plus marqué qu’un simple passage menthe vers bleu ciel pâle en poussant la dernière butée vers un bleu plus profond, sans perdre le contraste du texte sur le fond nuit.
 - Flèche : la dessiner en masque SVG monochrome (ou masque CSS) rempli par le même dégradé, pour qu’elle suive la couleur du texte et du contour. Régler l’épaisseur du trait sur la graisse du texte, mesurée au rendu (par exemple `stroke-width` 3,4 dans un viewBox de 20 pour une hauteur de `0.8em`), et centrer la flèche sur la hauteur des capitales plutôt que sur la ligne de base.
+- Symboles de tête : un carré, un losange, un point, un tiret ou un petit nœud de constellation peuvent remplacer l’étoile ; choisir au rendu avec le lien secondaire `+` à côté. Sur une surface sombre, éviter le point rond coloré en tête, qui fait lire le bouton comme une ligne de texte : préférer un carré, un losange ou des capitales.
+- Forme : dans un langage carré, garder le rayon nul et éviter les rayons intermédiaires (environ `0.55em`) qui affaiblissent le contrôle. Si une forme arrondie est utile pour varier, aller jusqu’à la pilule complète plutôt qu’à un semi-arrondi.
+- Sans fond ni cadre, un texte seul tient mieux avec un signe de tête net (tiret, carré, losange) et des capitales ou une graisse marquée qu’avec un simple texte coloré.
 - Distinguer l’action secondaire par un signe `+` dans une autre couleur d’accent, dans la police d’interface et à une taille légèrement inférieure, éventuellement agrandi (environ `1.25em`) : le couple cadre dégradé avec flèche / `+` rend les deux niveaux lisibles.
 - Au survol et au focus, remplir tout le bouton avec le dégradé (`background-clip: border-box`) et passer le texte et la flèche en couleur encre ; faire glisser la flèche de quelques dixièmes d’em vers la droite (environ `0.25em`). Le mouvement reste soumis à `prefers-reduced-motion`.
 - Ne pas ajouter de soulignement sous l’action principale : à côté d’un lien secondaire qui possède déjà le sien, les deux traits se confondent. Préférer le remplissage au survol et le glissement de la flèche.
@@ -132,10 +138,18 @@ Produire une interface sobre, maîtrisée et durable avec des primitives HTML/CS
 - Un décor fixe en bas à droite, placé derrière le contenu et masqué sous un seuil mobile, ne doit pas créer de scroll : utiliser `position: fixed` et un débordement autorisé sur le bord, plutôt qu’un positionnement absolu qui allonge le document.
 - Sur une page autonome, un décor de constellation dans la marge droite peut se superposer légèrement derrière une carte opaque : garder le décor sous le contenu et vérifier qu’il ne gêne pas la lecture.
 
+## Planches de comparaison
+
+- Pour comparer des variantes de boutons ou de composants, monter une planche autonome sur le fond réel du site, avec les tokens et les polices du projet, non liée au menu et en `noindex`.
+- Garder le même libellé dans une planche, ranger les propositions par familles numérotées et n’afficher que le composant, sans nom ni description sous chaque proposition.
+- Poser chaque proposition avec l’élément validé qui l’accompagne sur le site (par exemple le lien secondaire `+`), pour juger le couple et les alignements réels.
+- Ne pas retoucher une planche déjà livrée : ouvrir une nouvelle série à partir des retours. Vérifier chaque série par captures sur bureau, tablette et mobile, avec un survol simulé en CSS.
+- N’intégrer au site que la piste retenue, puis consigner la décision dans la charte du projet et les règles réutilisables dans ce skill.
+
 ## Vérification
 
 - Inspecter le rendu réel sur bureau, tablette et mobile. Pour un site statique, ouvrir directement le fichier HTML sans lancer de serveur.
-- Vérifier que les boutons-liens sans cadre gardent une cible tactile, un focus visible carré et un contraste suffisant, et contrôler leur rendu au survol et au focus.
+- Vérifier que les actions (cadre dégradé, bouton-lien ou contrôle carré) gardent une cible tactile, un focus visible carré et un contraste suffisant, et contrôler leur rendu au survol et au focus. Sur un agrandissement 2x, vérifier que le trait de la flèche a la même épaisseur que les fûts du texte et que les symboles sont centrés sur la hauteur optique.
 - Vérifier le rendu sans JavaScript, les ancres, les assets, la navigation clavier, le focus visible et les contrastes.
 - Rechercher avant livraison toute utilisation de Grid, Flexbox, couleurs CSS non centralisées, pixels hors des exceptions autorisées, `border-radius` non nul sur un contrôle carré prévu sans rayon et padding extérieur sur une liste, une grille ou un tableau.
 - Contrôler spécialement les parents `font-size: 0`, les totaux de largeurs inline, les débordements horizontaux et les espacements entre titres, textes et médias.
